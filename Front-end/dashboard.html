@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - نظام إدارة المكتبة</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="Logo/favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="Logo/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="Logo/favicon.png">
+
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm py-2">
+        <div class="container">
+            <a class="navbar-brand fs-4 fw-bold" href="dashboard.html">إدارة المكتبة</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link activeN rounded-3 px-3" href="dashboard.html">لوحة
+                            التحكم</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="membersPage.html">الأعضاء</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="booksPage.html">الكتب</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="authorsPage.html">المؤلفون</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="borrowingsPage.html">الاستعارات</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="categoriesPage.html">الفئات</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="publishersPage.html">الناشرون</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="shelvesPage.html">الرفوف</a></li>
+                </ul>
+                <button class="btn btn-secondary ms-lg-3 rounded-pill px-3 py-1" onclick="logout()">تسجيل
+                    الخروج</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5" id="dashboardPage">
+        <h1 class="fw-bold mb-5 border-bottom pb-3">لوحة التحكم</h1>
+
+        <div class="row g-4" id="statsContainer">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card shadow-sm">
+                    <h3 id="membersCount">...</h3>
+                    <p>عضو مسجل</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card shadow-sm">
+                    <h3 id="booksCount">...</h3>
+                    <p>كتاب متاح</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card shadow-sm">
+                    <h3 id="borrowingsCount">...</h3>
+                    <p>عملية استعارة نشطة</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card shadow-sm">
+                    <h3 id="authorsCount">...</h3>
+                    <p>مؤلف</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/axios.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app/appDashboard.js"></script>
+    <script src="js/app/appLogout.js"></script>
+</body>
+
+</html>

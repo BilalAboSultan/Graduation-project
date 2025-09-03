@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الرفوف - نظام إدارة المكتبة</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="Logo/favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="Logo/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="Logo/favicon.png">
+
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm py-2">
+        <div class="container">
+            <a class="navbar-brand fs-4 fw-bold" href="dashboard.html">إدارة المكتبة</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="membersPage.html">الأعضاء</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="booksPage.html">الكتب</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="authorsPage.html">المؤلفون</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="borrowingsPage.html">الاستعارات</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="categoriesPage.html">الفئات</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="publishersPage.html">الناشرون</a></li>
+                    <li class="nav-item"><a class="nav-link activeN rounded-3 px-3" href="shelvesPage.html">الرفوف</a>
+                    </li>
+                </ul>
+                <button class="btn btn-secondary ms-lg-3 rounded-pill px-3 py-1" onclick="logout()">تسجيل
+                    الخروج</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5" id="shelvesPage">
+        <div
+            class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-5 gap-3 border-bottom pb-3">
+            <h1 class="fw-bold mb-0 fs-2">إدارة الرفوف</h1>
+            <button class="btn btn-primary fw-bold px-4 py-2 text-uppercase" data-bs-toggle="modal"
+                data-bs-target="#modelShelves">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-plus-lg me-1" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2" />
+                </svg>
+                إضافة رف
+            </button>
+        </div>
+
+        <!-- modelShelves -->
+        <div class="modal fade" id="modelShelves" tabindex="-1" aria-labelledby="modelShelvesLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content rounded-4 border-0 shadow-lg">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5 fw-bold" id="modelShelvesLabel">بيانات الرفوف</h1>
+                    </div>
+                    <div class="modal-body p-4">
+                        <form id="addShelfForm">
+                            <input type="hidden" id="shelfId">
+                            <div class="row g-3 mb-3">
+                                <div class="col-12">
+                                    <label for="name" class="form-label">اسم الرف</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3 mt-4">
+                                <button type="submit" class="btn btn-primary flex-grow-1 text-uppercase"
+                                    id="submitShelfBtn">حفظ</button>
+                                <button type="button" class="btn btn-secondary flex-grow-1 text-uppercase"
+                                    data-bs-dismiss="modal">إلغاء</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="py-3 px-3">اسم الرف</th>
+                                <th class="py-3 px-3 text-end">الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shelvesTableBody">
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/axios.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app/appShelf.js"></script>
+    <script src="js/app/appLogout.js"></script>
+</body>
+
+</html>

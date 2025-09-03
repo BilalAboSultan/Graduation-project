@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - نظام إدارة المكتبة</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="Logo/favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="Logo/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="Logo/favicon.png">
+
+</head>
+
+<body class="login-container d-flex align-items-center justify-content-center min-vh-100">
+    <main class="container px-3">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-8 col-md-6 col-lg-5">
+                <div class="login-card">
+                    <div class="login-header">
+                        <img src="Logo/favicon.png" alt="شعار المكتبة" class="login-logo">
+                        <h1 class="mb-0 fs-2 fw-bold text-white">نظام إدارة المكتبة</h1>
+                    </div>
+                    <div class="login-body">
+                        <h2 class="fs-4 fw-bold text-center mb-3 text-muted">تسجيل الدخول</h2>
+                        <form id="loginForm" class="login-form">
+                            <div class="mb-2">
+                                <label for="username" class="form-label">اسم المستخدم</label>
+                                <input type="text" class="form-control" id="username" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">كلمة المرور</label>
+                                <input type="password" class="form-control" id="password" required>
+                            </div>
+                            <button type="submit" class="login-btn">دخول</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/axios.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app/appLogin.js"></script>
+</body>
+
+</html>

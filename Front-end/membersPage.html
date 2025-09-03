@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الأعضاء - نظام إدارة المكتبة</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="Logo/favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="Logo/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="Logo/favicon.png">
+
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm py-2">
+        <div class="container">
+            <a class="navbar-brand fs-4 fw-bold" href="dashboard.html">إدارة المكتبة</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link activeN rounded-3 px-3" href="membersPage.html">الأعضاء</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="booksPage.html">الكتب</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="authorsPage.html">المؤلفون</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="borrowingsPage.html">الاستعارات</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="categoriesPage.html">الفئات</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="publishersPage.html">الناشرون</a></li>
+                    <li class="nav-item"><a class="nav-link rounded-3 px-3" href="shelvesPage.html">الرفوف</a></li>
+                </ul>
+                <button class="btn btn-secondary ms-lg-3 rounded-pill px-3 py-1" onclick="logout()">تسجيل
+                    الخروج</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5" id="membersPage">
+        <div
+            class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-5 gap-3 border-bottom pb-3">
+            <h1 class="fw-bold mb-0 fs-2">إدارة الأعضاء</h1>
+            <div class="d-flex gap-2">
+                <!-- إضافة حقل البحث -->
+                <div id="searchMemberContainer" class="d-none">
+                    <div class="input-group">
+                        <input type="text" id="searchMemberInput" class="form-control"
+                            placeholder="اكتب اسم العضو للبحث...">
+                    </div>
+                </div>
+                <button class="btn btn-primary fw-bold px-4 py-2 text-uppercase me-5" data-bs-toggle="modal"
+                    data-bs-target="#modelMembers">
+                    إضافة عضو
+                </button>
+            </div>
+        </div>
+
+        <!-- modelMembers -->
+        <div class="modal fade" id="modelMembers" tabindex="-1" aria-labelledby="modelMembersLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content rounded-4 border-0 shadow-lg">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5 fw-bold" id="modelMembersLabel">بيانات الأعضاء</h1>
+                    </div>
+                    <div class="modal-body p-4">
+                        <form id="addMemberForm">
+                            <input type="hidden" id="memberId">
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">الاسم الأول</label>
+                                    <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">الاسم الأخير</label>
+                                    <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactNumber" class="form-label">رقم الهاتف</label>
+                                    <input type="tel" class="form-control" id="contactNumber" name="contactNumber"
+                                        required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="address" class="form-label">العنوان</label>
+                                    <input type="text" class="form-control" id="address" name="address" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="email" class="form-label">البريد الإلكتروني</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3 mt-4">
+                                <button type="submit" class="btn btn-primary flex-grow-1 text-uppercase"
+                                    id="submitMemberBtn">حفظ</button>
+                                <button type="button" class="btn btn-secondary flex-grow-1 text-uppercase"
+                                    data-bs-dismiss="modal">إلغاء</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="py-3 px-3">الاسم الأول</th>
+                                <th class="py-3 px-3">الاسم الأخير</th>
+                                <th class="py-3 px-3">رقم الهاتف</th>
+                                <th class="py-3 px-3">العنوان</th>
+                                <th class="py-3 px-3">البريد الإلكتروني</th>
+                                <th class="py-3 px-3 text-end">الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTableBody">
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/axios.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app/appMem.js"></script>
+    <script src="js/app/searchMembers.js"></script>
+    <script src="js/app/appLogout.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,561 @@
+/* public/css/style.css - Professional & Creative Library Theme v3 */
+
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Merriweather:wght@400;700&display=swap");
+
+:root {
+  /* Color Palette - Inspired by old books, wood, and warm lighting */
+  --lib-bg: #fdfbf7; /* Warm off-white, like aged paper */
+  --lib-navbar-bg: #7d4d34; /* User's preferred rich brown */
+  --lib-text: #4a3f35; /* Dark, soft brown for text */
+  --lib-heading: #6b442b; /* Slightly lighter brown for headings */
+  --lib-accent: #ef9a45; /* User's preferred orange/gold */
+  --lib-accent-hover: #e08e38; /* Darker accent for hover */
+  --lib-border: #dcd0c0; /* Soft beige border */
+  --lib-card-bg: #ffffff; /* Clean white for cards */
+  --lib-muted: #8a7a6f; /* Muted brown for secondary text */
+  --lib-danger: #c82333; /* Clear danger red */
+  --lib-secondary: #8a7a6f; /* Muted brown also for secondary actions */
+  --lib-focus-ring: rgba(239, 154, 69, 0.4); /* Accent color focus ring */
+
+  /* Fonts */
+  --font-body: "Cairo", sans-serif;
+  --font-heading: "Merriweather", serif; /* Serif for headings */
+
+  /* Transitions */
+  --transition-fast: all 0.2s ease-in-out;
+  --transition-smooth: all 0.4s ease;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Global Styles --- */
+body,
+html {
+  font-family: var(--font-body);
+  background-color: var(--lib-bg);
+  color: var(--lib-text);
+  font-size: 16px; /* Reset base size */
+  line-height: 1.7;
+  direction: rtl;
+  font-weight: 400; /* Regular weight for body */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--lib-heading);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--lib-accent);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+a:hover {
+  color: var(--lib-accent-hover);
+  text-decoration: underline;
+}
+
+/* Accessibility Focus - User Preference Included */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none; /* Remove default outline */
+  box-shadow: 0 0 0 3px var(--lib-focus-ring), 0 0 8px var(--lib-accent); /* Combine ring and user's glow */
+  border-radius: 0.25rem;
+}
+/* Fallback/Reset */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+/* Specific focus for form inputs inside modals (user request) */
+.modal-content form input:focus,
+.loginF input:focus {
+  box-shadow: 0 0 0 3px var(--lib-focus-ring), 0 0 8px var(--lib-accent) !important; /* Override if needed */
+  border-color: var(--lib-accent) !important; /* Ensure border changes */
+}
+
+/* --- Components --- */
+
+/* Enhanced Login Page Styling */
+.login-container {
+  background: linear-gradient(135deg, var(--lib-bg) 0%, #f8f5f1 100%);
+  min-height: 100vh;
+  position: relative;
+  padding: 2rem 0;
+}
+
+.login-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+      circle at 20% 80%,
+      rgba(239, 154, 69, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(125, 77, 52, 0.1) 0%,
+      transparent 50%
+    );
+  pointer-events: none;
+}
+
+.login-card {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.login-header {
+  background: linear-gradient(135deg, var(--lib-navbar-bg), var(--lib-accent));
+  color: white;
+  padding: 2rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.login-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="80" cy="40" r="1" fill="white" opacity="0.1"/><circle cx="40" cy="80" r="1.5" fill="white" opacity="0.1"/></svg>');
+}
+
+.login-logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  margin-bottom: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: var(--transition-smooth);
+  position: relative;
+  z-index: 2;
+}
+
+.login-logo:hover {
+  transform: scale(1.05) rotate(5deg);
+  border-color: white;
+}
+
+.login-body {
+  padding: 1.2rem 2rem;
+  background: var(--lib-bg);
+}
+
+.login-form .form-control {
+  border: 2px solid var(--lib-border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  font-size: 1.1rem;
+  transition: var(--transition-fast);
+  background: white;
+  margin-bottom: 1.5rem;
+}
+
+.login-form .form-control:focus {
+  border-color: var(--lib-accent);
+  box-shadow: 0 0 0 4px rgba(239, 154, 69, 0.1);
+  transform: translateY(-2px);
+}
+
+.login-form .form-label {
+  font-weight: 600;
+  color: var(--lib-heading);
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+.login-btn {
+  background: linear-gradient(
+    135deg,
+    var(--lib-accent),
+    var(--lib-accent-hover)
+  );
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--lib-text);
+  width: 100%;
+  margin-top: 1rem;
+  transition: var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(239, 154, 69, 0.3);
+}
+
+.login-btn:hover::before {
+  left: 100%;
+}
+
+.login-btn:active {
+  transform: translateY(-1px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .login-container {
+    padding: 1rem;
+  }
+
+  .login-header,
+  .login-body {
+    padding: 2rem 1.5rem;
+  }
+
+  .login-logo {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* Navbar - User Preference */
+.navbar {
+  background-color: var(--lib-navbar-bg) !important;
+  padding: 0.75rem 0;
+  box-shadow: var(--shadow-md);
+  border-bottom: 3px solid var(--lib-accent);
+}
+.navbar-brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--lib-bg) !important;
+  font-size: 1.75rem;
+}
+.nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem !important;
+  border-radius: 6px;
+  transition: var(--transition-smooth);
+  position: relative; /* Needed for pseudo-element */
+  overflow: hidden; /* Hide overflow */
+}
+.nav-link::before {
+  /* Subtle underline animation */
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--lib-accent);
+  transition: all 0.3s ease-out;
+  transform: translateX(-50%);
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--lib-bg) !important;
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px); /* Slight lift */
+}
+.nav-link:hover::before,
+.nav-link.active::before {
+  width: 70%; /* Animate underline */
+}
+/* Specific Active State Shadow - User request (using a dedicated class) */
+.nav-link.activeN {
+  color: var(--lib-bg) !important;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+  background-color: rgba(0, 0, 0, 0.15);
+  /* transform: scale(1.05); Keep scale subtle if desired, or only on hover */
+}
+.nav-link.activeN:hover {
+  transform: scale(1.05); /* Apply scale on hover for activeN */
+}
+
+/* Buttons - Semantic & User Preference */
+.btn {
+  font-weight: 700; /* Bolder buttons */
+  border-radius: 8px; /* More rounded */
+  padding: 0.6rem 1.25rem;
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  border: none; /* Remove default border */
+  text-transform: uppercase; /* Optional: makes buttons feel more distinct */
+  letter-spacing: 0.5px;
+}
+.btn:hover {
+  transform: translateY(-2px); /* Lift effect */
+  box-shadow: var(--shadow-md);
+}
+/* Primary (Add/Save) - User's Accent */
+.btn-primary {
+  background-color: var(--lib-accent) !important;
+  color: var(--lib-text) !important; /* Dark text for better contrast */
+}
+.btn-primary:hover {
+  background-color: var(--lib-accent-hover) !important;
+  color: var(--lib-text) !important;
+}
+/* Secondary (Cancel) */
+.btn-secondary {
+  background-color: var(--lib-secondary) !important;
+  color: var(--lib-bg) !important;
+}
+.btn-secondary:hover {
+  background-color: #5a6268 !important;
+  color: var(--lib-bg) !important;
+}
+/* Danger (Delete) */
+.btn-danger {
+  background-color: var(--lib-danger) !important;
+  color: var(--lib-bg) !important;
+}
+.btn-danger:hover {
+  background-color: #c82333 !important;
+  color: var(--lib-bg) !important;
+}
+/* Update Button (using primary/accent for consistency) */
+.btn-update {
+  background-color: var(
+    --lib-accent
+  ) !important; /* Using accent for consistency */
+  color: var(--lib-text) !important;
+}
+.btn-update:hover {
+  background-color: var(--lib-accent-hover) !important;
+  color: var(--lib-text) !important;
+}
+
+/* Cards */
+.card {
+  background: var(--lib-card-bg);
+  border: 1px solid var(--lib-border);
+  border-radius: 12px; /* Softer, larger radius */
+  box-shadow: var(--shadow-md);
+  margin-bottom: 2rem;
+  transition: var(--transition-smooth);
+  overflow: hidden; /* Ensure pseudo-elements stay contained */
+}
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-5px);
+  border-color: rgba(239, 154, 69, 0.2);
+}
+.card-header,
+.modal-header {
+  background-color: var(--lib-bg);
+  color: var(--lib-heading);
+  border-bottom: 2px solid var(--lib-border);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+}
+.modal-header {
+  text-align: right; /* Adjust for RTL */
+}
+.card-body {
+  padding: 1.5rem;
+}
+.modal-body {
+  padding: 1.5rem;
+}
+
+/* Forms */
+.form-label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--lib-heading);
+}
+.form-control,
+.form-select {
+  border: 1px solid var(--lib-border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem; /* More padding */
+  font-size: 1rem;
+  background-color: var(--lib-bg); /* Slightly off-white bg */
+  color: var(--lib-text);
+  transition: var(--transition-fast);
+}
+.form-control::placeholder {
+  color: var(--lib-muted);
+}
+
+/* Tables */
+.table {
+  border-color: var(--lib-border);
+  margin-bottom: 0; /* Remove default margin when inside card */
+}
+.table thead th {
+  font-family: var(--font-heading);
+  background-color: var(--lib-bg) !important;
+  color: var(--lib-heading) !important;
+  border-bottom: 2px solid var(--lib-border) !important;
+  font-weight: 700;
+  text-align: center;
+  vertical-align: middle;
+  padding: 1rem;
+}
+.table tbody td {
+  vertical-align: middle;
+  text-align: center;
+  color: var(--lib-text);
+  padding: 0.9rem 1rem;
+}
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: rgba(125, 77, 52, 0.03); /* Very subtle brown striping */
+  color: var(--lib-text);
+}
+.table-hover > tbody > tr:hover > * {
+  background-color: rgba(239, 154, 69, 0.08); /* Subtle accent hover */
+  color: var(--lib-text);
+  transition: var(--transition-fast);
+  transform: scale(1.01);
+  box-shadow: 0 2px 8px rgba(239, 154, 69, 0.1);
+}
+/* Specific table text color - User request (Use cautiously) */
+/* .table tbody td { color: var(--lib-accent); } */ /* Commented out: Low contrast risk */
+
+/* Pagination - User Request */
+.pagination .page-link {
+  border: 1px solid var(--lib-border);
+  color: var(--lib-accent);
+  margin: 0 2px;
+  border-radius: 6px;
+  transition: var(--transition-fast);
+}
+.pagination .page-link:hover {
+  background-color: var(--lib-accent);
+  color: var(--lib-text);
+  border-color: var(--lib-accent);
+}
+.pagination .page-item.active .page-link {
+  background-color: var(--lib-accent);
+  border-color: var(--lib-accent);
+  color: var(--lib-text);
+  box-shadow: var(--shadow-sm);
+}
+.pagination .page-item.disabled .page-link {
+  color: var(--lib-muted);
+  background-color: transparent;
+  border-color: var(--lib-border);
+}
+
+/* Utilities */
+.text-accent {
+  color: var(--lib-accent) !important;
+}
+.bg-accent {
+  background-color: var(--lib-accent) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1,
+  .fs-1 {
+    font-size: 2rem;
+  }
+  h2,
+  .fs-2 {
+    font-size: 1.75rem;
+  }
+  h3,
+  .fs-3 {
+    font-size: 1.5rem;
+  }
+  .container,
+  .container-fluid {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .btn {
+    padding: 0.5rem 0.8rem;
+  }
+}
+
+/* Simple Page Enhancements */
+.border-bottom {
+  position: relative;
+}
+.border-bottom::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--lib-accent),
+    var(--lib-accent-hover)
+  );
+  border-radius: 2px;
+}
+
+/* Modal Enhancements */
+.modal-content {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+.modal-header {
+  background: linear-gradient(135deg, var(--lib-navbar-bg), var(--lib-accent));
+  color: white !important;
+  border: none;
+}
+.modal-title {
+  color: white !important;
+}
+
+/* Button Group Improvements */
+.btn-group-sm .btn {
+  border-radius: 6px;
+  margin: 0 2px;
+}
